@@ -1,0 +1,7 @@
+group_name: 'batchall_4981mol'
+edge_feat: ['etdac', 'pairwise', 'aro_aro', 'aro_sp2', 'flag_aroaro', 'flag_aro_sp2']
+node_feat: ['C', 'N', 'O', 'H', 'S', 'core', 'virtual', 'aminoacid_1', 'aminoacid_2']
+model: 'GATv2Conv'
+heads: '1'
+out_channels: '32'
+pooling_type: ['global_add_pool', 'global_max_pool']
