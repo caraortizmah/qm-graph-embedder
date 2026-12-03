@@ -1,6 +1,6 @@
 # Project state: qm-graph-embedder
 
-_Last updated: 2026-12-03 - Step 0 (documentation skeleton) of release 0.1.0_
+_Last updated: 2026-12-03 - Step 1 (test data layout) of release 0.1.0_
 
 ## How to resume
 
@@ -8,10 +8,10 @@ This file is the public context for a new conversation on this repository. The p
 
 ## Where we are
 
-- The science exists as one script, `tests/GAT_ETDAC_embeddings.py`: an untrained GATv2 network (4 heads x 8 channels, max pooling) turns each graph written by qm-graph-featurizer into one embedding vector of 32 values. The script, its parameter file and its inputs and outputs for 20 pi-pi and 20 pi-S samples are committed in `tests/` (`bcf70c8`).
+- The science exists as one script, frozen in `tests/reference/GAT_ETDAC_embeddings.py`: an untrained GATv2 network (4 heads x 8 channels, max pooling) turns each graph written by qm-graph-featurizer into one embedding vector of 32 values. The golden data sets are in `tests/data/pi_pi/` and `tests/data/pi_s/`: the input, the parameter file, a README and `reference/` with the script's output for 20 samples each.
 - The script's outputs are reproduced in a fresh environment (Python 3.11, torch 2.15.0, torch_geometric 2.8.1, CPU) within 1.2e-7 of the committed references, made with torch 2.6.0 and torch_geometric 2.6.1; reruns are bit-identical.
 - The test inputs are byte-identical to the golden references of qm-graph-featurizer 0.1.0.
-- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Step 0 is written; next is Step 1, the test data layout.
+- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0 (documentation skeleton) and 1 (test data layout, files moved unchanged) are done; next is Step 2, the build file and licence.
 
 ## Target for 0.1.0
 
@@ -63,7 +63,7 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 ## Plan of 0.1.0
 
 - [x] 0. Documentation skeleton: this file, ADRs 0001-0003, `CHANGELOG.md`; private notes excluded.
-- [ ] 1. Test data layout (D18), with `git mv`.
+- [x] 1. Test data layout (D18), with `git mv`.
 - [ ] 2. Build file and licence: `pyproject.toml`, `LICENSE`, `.gitignore`, `MANIFEST.in`, `src/qm_graph_embedder/__init__.py`.
 - [ ] 3. Golden tests first (red).
 - [ ] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics.
