@@ -1,21 +1,16 @@
 # Project state: qm-graph-embedder
 
-_Last updated: 2026-12-04 - Step 7 (release) of 0.1.0: version 0.1.0, ready to tag_
+_Last updated: 2026-12-04 - Release 0.1.0 published on PyPI; plan of 0.1.0 archived_
 
 ## How to resume
 
-This file is the public context for a new conversation on this repository. The private notes (`.notes/`, not in git) hold the working prompt and the collaboration rules; start a new conversation with "Read `.notes/restart.md` and follow it."
+This file is the public context for a new conversation on this repository. The private notes (`.notes/`, not in git) hold the working prompt and the collaboration rules; start a new conversation with "Read `.notes/restart.md` and follow it." The archive (`docs/archive/`) holds finished plans; read it only when a question needs the history.
 
 ## Where we are
 
-- The science exists as one script, frozen in `tests/reference/GAT_ETDAC_embeddings.py`: an untrained GATv2 network (4 heads x 8 channels, max pooling) turns each graph written by qm-graph-featurizer into one embedding vector of 32 values. The golden data sets are in `tests/data/pi_pi/` and `tests/data/pi_s/`: the input, the parameter file, a README and `reference/` with the script's output for 20 samples each.
-- The script's outputs are reproduced in a fresh environment (Python 3.11, torch 2.15.0, torch_geometric 2.8.1, CPU) within 1.2e-7 of the committed references, made with torch 2.6.0 and torch_geometric 2.6.1; reruns are bit-identical.
-- The test inputs are byte-identical to the golden references of qm-graph-featurizer 0.1.0.
-- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0-6 are done: the command `qm-graph-embedder gat` reproduces both references (69 tests, golden tests included), checked on Python 3.14 (venv, pip torch 2.15.0+cpu, torch_geometric 2.8.1) and on Python 3.11.18 (conda, conda-forge torch 2.6.0 CPU build, torch-geometric 2.6.1, the environment that made the references). CI passes on three jobs (Python 3.11 and 3.14 with the latest CPU torch; Python 3.11 with torch 2.7.0 and torch_geometric 2.6.1, the lowest supported versions). The README explains the package with three flowcharts (its place in the workflow; from graph to embedding for a pi-S and a pi-pi sample) and the CHANGELOG holds the content of 0.1.0. Step 7: version 0.1.0 set, release workflow in place (TestPyPI, then PyPI after approval in the `pypi` environment); next is the tag `v0.1.0`.
-
-## Target for 0.1.0
-
-`pip install qm-graph-embedder` gives the command `qm-graph-embedder`, whose `gat` mode reproduces the script's results on the two committed data sets within the tolerance of ADR 0003. Golden tests pass in a minimal CI; README, LICENSE (AGPL-3.0-or-later) and CHANGELOG are in place. The full plan grows from this release without reshaping it.
+- Release 0.1.0 is published on PyPI (`pip install qm-graph-embedder`) and on GitHub (tag `v0.1.0`, 2026-12-04). The command `qm-graph-embedder gat` reproduces the reference script (frozen in `tests/reference/`, golden references in `tests/data/<set>/reference/`) within 1e-6 and records the settings used and the provenance. `pytest` gives 69 passed; CI is green on three jobs (Python 3.11 and 3.14 with the latest CPU torch; Python 3.11 with torch 2.7.0 and torch_geometric 2.6.1). The finished plan of 0.1.0 (steps 0 to 8) is in [archive/project-state-0.1.md](archive/project-state-0.1.md).
+- The release was checked before the PyPI upload: the TestPyPI package installed in a clean environment and reproduced the pi-S summary; the `pypi` job then waited for the approval (D23). The published wheel reproduces the pi-S reference within 1.2e-7.
+- Next: a task from the Future list, chosen and sized; first for 0.2.0 is pending question 6 (only the core atoms contribute), then eval mode and each graph's own edge list, each with a new golden reference.
 
 ## Decisions
 
@@ -62,20 +57,11 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 | D17 | Installation with pip, into a venv or a conda environment; the CPU build of torch is recommended (from the PyTorch CPU index) and used in CI. | here |
 | D18 | Test data in `tests/data/pi_pi/` and `tests/data/pi_s/` (input, params file, README, `reference/` with the script's output); the frozen script in `tests/reference/`; moved with `git mv`. | here |
 | D19 | Private notes in `.notes/`, excluded via `.git/info/exclude`; public notes: this file and `docs/adr/`. | here |
+| D23 | Releases from a `v*` tag through `.github/workflows/release.yml` with trusted publishing: TestPyPI first, then PyPI after approval in the GitHub environment `pypi` (required reviewer, `v*` tag rule, no administrator bypass). Before each tag both rules are checked on the environment page, and the TestPyPI package is installed and run before approving. | here |
 
-## Plan of 0.1.0
+## Plan
 
-- [x] 0. Documentation skeleton: this file, ADRs 0001-0003, `CHANGELOG.md`; private notes excluded.
-- [x] 1. Test data layout (D18), with `git mv`.
-- [x] 2. Build file and licence: `pyproject.toml`, `LICENSE`, `.gitignore`, `MANIFEST.in`, `src/qm_graph_embedder/__init__.py`.
-- [x] 3. Golden tests first (red).
-- [x] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics. The golden tests also pass in a conda environment with Python 3.11 (torch from conda); a run with `add` or `mean` pooling differs from the max reference (the setting reaches the computation).
-- [x] 5. Minimal CI: pytest on Python 3.11 and 3.14, CPU build of torch.
-- [x] 6. README (flowchart from the featurizer's graphs to the embeddings, minimal input), CHANGELOG with the pending questions.
-- [ ] 7. Release: TestPyPI, then PyPI, GitHub release.
-- [ ] 8. After the release: archive this plan in `docs/archive/project-state-0.1.md`.
-
-Small additions found on the way become lettered steps (e.g. 4b, 6b), each proposed and approved on its own.
+Steps 0 to 8 (release 0.1.0) are done; their plan is in [archive/project-state-0.1.md](archive/project-state-0.1.md). The next plan starts when a task from the Future list is chosen and sized (patch, minor or major).
 
 ## Open questions
 
