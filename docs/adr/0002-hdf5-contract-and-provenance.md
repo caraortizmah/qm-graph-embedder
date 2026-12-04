@@ -54,3 +54,9 @@ qm-graph-embedder sits at the end of a chain of independent packages: qm-etdac-c
 - The golden tests compare every output attribute with the reference except `group_name`, checked against the input file, and the added attributes.
 - Until the params file and the settings are reconciled (0.2.0), the params entries `heads` and `pooling_type` may disagree with `gat_settings`; `gat_settings` describes what was computed.
 - Planned later: `name` and `hash` optional, column names read from the input, inputs read in batches, a strict parser for the params file.
+
+## Revision 2026-12-04: edge list, rejected inputs, group_name fallback
+
+- The edge list used for every graph is the first graph's in file order (decision 20); for the files of qm-graph-featurizer it is `sample_f000`, as in the script, with the same results. A file whose groups have other names is accepted.
+- Inputs rejected in 0.1.0 (decision 21): a graph whose edge count differs from the first graph's, or whose nodes do not fit the first graph's edge list. One line names the file, the group and the reason.
+- When the input file has no `group_name` attribute, the params file's value is written, with a warning naming both files (decision 27). When both exist and differ, the input's value is written and the params value is ignored with a warning (item 5 above).

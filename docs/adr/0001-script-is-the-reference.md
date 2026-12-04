@@ -59,3 +59,15 @@ No weights are saved; they come from PyTorch's random initialisation with seed 4
 - The README and the CHANGELOG of 0.1.0 state the pending questions.
 - While pending question 1 stands, any extra random draw (a changed warm-up, batch size or file order) changes every embedding: the package keeps the script's order exactly.
 - If the pending questions of qm-graph-featurizer change its outputs, the inputs and references here change too.
+
+## Revision 2026-12-04: pending question 6
+
+### Pending question 6: only the core atoms contribute
+
+Found while porting the run. With `flow="target_to_source"`, no self-loops, a bias initialised to zero and ReLU, only the nodes that are sources in the edge list (the core atoms) get a non-zero output; every other node outputs exactly 0. An embedding therefore pools the core atoms only.
+
+    pi-S, sample_f000, eval mode: nodes with a non-zero output [6]; source nodes [6]
+    pi-S: add pooling == max pooling (bit for bit); mean pooling == add / 45
+    pi-pi: 18 source nodes; add, max and mean pooling differ
+
+Kept unchanged in 0.1.0, like pending questions 1-5. It is the first priority of 0.2.0 (decided 2026-12-04). The test of the pooling setting uses pi-pi for this reason.
