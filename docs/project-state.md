@@ -49,7 +49,7 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 | ID | Decision | Record |
 |----|----------|--------|
 | D11 | Golden tests compare embeddings with `rtol=0, atol=1e-6` (measured difference between environments: 1.2e-7); sample keys, `name` and `hash` exactly. | ADR 0003 |
-| D12 | Tests run on CPU with seed 42 and the script's order of random draws; no deterministic-algorithms switch. Shown to reproduce with torch 2.6.0 to 2.15.0. | ADR 0003 |
+| D12 | Tests run on CPU with seed 42 and the script's order of random draws; no deterministic-algorithms switch. Shown to reproduce with pip torch 2.7.0 to 2.15.0 and conda-forge torch 2.6.0; pip torch 2.6.0 draws other dropout masks (MKL) and does not. | ADR 0003 (revision) |
 
 ### Packaging and engineering
 
@@ -58,7 +58,7 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 | D13 | Version 0.1.0 (semantic versioning, 0.x: the interface may still change). The first change of the embeddings is 0.2.0. | here |
 | D14 | Distribution name `qm-graph-embedder`, import name `qm_graph_embedder`; `src/` layout; one `pyproject.toml` (setuptools); the version only in `__init__.py`. Same conventions as qm-graph-featurizer. | here |
 | D15 | Licence AGPL-3.0-or-later, as qm-graph-featurizer. | here |
-| D16 | Python >= 3.11; dependencies `torch>=2.6`, `torch_geometric>=2.6`, `h5py>=3.10`, `numpy>=1.26`, `scikit-learn>=1.3` (PCA diagnostics); no upper bounds; pandas not needed. | here |
+| D16 | Python >= 3.11; dependencies `torch>=2.7` (decision 29: pip's 2.6 builds give other dropout masks), `torch_geometric>=2.6`, `h5py>=3.10`, `numpy>=1.26`, `scikit-learn>=1.3` (PCA diagnostics); no upper bounds; pandas not needed. | here |
 | D17 | Installation with pip, into a venv or a conda environment; the CPU build of torch is recommended (from the PyTorch CPU index) and used in CI. | here |
 | D18 | Test data in `tests/data/pi_pi/` and `tests/data/pi_s/` (input, params file, README, `reference/` with the script's output); the frozen script in `tests/reference/`; moved with `git mv`. | here |
 | D19 | Private notes in `.notes/`, excluded via `.git/info/exclude`; public notes: this file and `docs/adr/`. | here |
@@ -93,6 +93,7 @@ The pending questions of ADR 0001 are kept unchanged in 0.1.0 and planned here (
 - Each graph's own edge list (pending question 3).
 - One source for the parameters actually used: reconcile `gat_params_etdac.txt` with `gat_settings` (heads, pooling, edge-column names per interaction).
 - A hand-computed case (a small graph whose embedding is checked independently).
+- Revisit the torch floor (2.7, ADR 0003 revision): in eval mode dropout draws nothing, so the build's dropout generator no longer matters.
 - Temporary install policy of the CI (plain `pip install` of the package and its dev extras): replaced by a hashed lock file (pip-tools), installed with `--require-hashes`, in 0.2.0.
 - After the priority tasks above: optional shuffling of the batches (settings `shuffle`, default false, and `shuffle_seed`; a generator of its own passed to the DataLoader, so the model's weights do not change). Needed when the graphs come all at once or in batches from upstream (qm-etdac-calculator, then qm-graph-featurizer). Only after eval mode: while dropout is active, shuffling changes the embeddings (pending question 2); in eval mode it changes only the order, and the output keeps the input's order.
 

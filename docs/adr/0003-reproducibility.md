@@ -33,3 +33,15 @@ Measured on 2026-12-03 (Python 3.11, CPU):
 - Any change to the order of random draws is a change of results while dropout is active; reviews check it.
 - GPU runs are not covered: their random draws differ. A device setting waits for eval mode (0.2.0).
 - In eval mode (0.2.0), only the initial weights depend on the seed; the tolerance is revisited with the new reference.
+
+## Revision 2026-12-04: the torch build matters, floor raised to 2.7
+
+The CI job on the lowest versions (pip torch 2.6.0 CPU build, torch_geometric 2.6.1, Python 3.11) failed the golden tests. From the same seed, pip's torch 2.6.0 draws the same weights (`randn`) but a different dropout mask: its CPU build takes dropout's random numbers from MKL. With dropout active (pending question 1 of ADR 0001), every embedding changes.
+
+| torch build | dropout mask from seed 42 | golden tests |
+|-------------|---------------------------|--------------|
+| conda-forge 2.6.0 `cpu_generic` (made the references) | reference mask | pass (69) |
+| pip 2.6.0 (CPU or CUDA wheel) | different | fail: up to 0.49 (pi-pi), 1.09 (pi-S) |
+| pip 2.7.0, 2.8.0, 2.9.0, 2.15.0 | reference mask | pass (2.7.0 and 2.15.0 run in full) |
+
+Decision 29(a): the supported range starts at torch 2.7 (item 4 above is revised); the CI floor job pins torch 2.7.0 with torch_geometric 2.6.1. The conda-forge 2.6.0 build also reproduces the references but is outside the declared range. In eval mode (0.2.0) dropout draws nothing, this dependence on the build ends and the floor is revisited.

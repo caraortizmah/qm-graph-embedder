@@ -2,9 +2,10 @@ name: CI
 
 # Runs the tests on every push and pull request, on the oldest and newest supported Python,
 # with the CPU build of torch (ADR 0003: tests run on CPU). A third job pins the lowest
-# supported versions (torch 2.6, torch_geometric 2.6.1), those that made the golden references.
+# supported versions (torch 2.7.0, torch_geometric 2.6.1): pip's torch 2.6 draws other dropout
+# masks and does not reproduce the golden references (ADR 0003, revision 2026-12-04).
 # Temporary install policy: plain pip install of the package and its dev extras, until the
-# hashed lock file exists (docs/project-state.md, Future, Engineering).
+# hashed lock file exists, planned for 0.2.0 (docs/project-state.md, Future).
 
 on:
   push:
@@ -28,7 +29,7 @@ jobs:
             torch: "torch"
             pyg: "torch_geometric"
           - python-version: "3.11"
-            torch: "torch==2.6.0"
+            torch: "torch==2.7.0"
             pyg: "torch_geometric==2.6.1"
     name: tests (Python ${{ matrix.python-version }}, ${{ matrix.torch }})
     steps:
