@@ -10,5 +10,5 @@ Upstream: qm-etdac-calculator computes the ETDAC matrices (https://doi.org/10.10
 qm-graph-featurizer turns them into graphs, and this package embeds the graphs.
 """
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 __author__ = "Carlos A. Ortiz-Mahecha"

@@ -1,6 +1,6 @@
 # Project state: qm-graph-embedder
 
-_Last updated: 2026-12-04 - Step 6 (README and CHANGELOG) of release 0.1.0_
+_Last updated: 2026-12-04 - Step 7 (release) of 0.1.0: version 0.1.0, ready to tag_
 
 ## How to resume
 
@@ -11,7 +11,7 @@ This file is the public context for a new conversation on this repository. The p
 - The science exists as one script, frozen in `tests/reference/GAT_ETDAC_embeddings.py`: an untrained GATv2 network (4 heads x 8 channels, max pooling) turns each graph written by qm-graph-featurizer into one embedding vector of 32 values. The golden data sets are in `tests/data/pi_pi/` and `tests/data/pi_s/`: the input, the parameter file, a README and `reference/` with the script's output for 20 samples each.
 - The script's outputs are reproduced in a fresh environment (Python 3.11, torch 2.15.0, torch_geometric 2.8.1, CPU) within 1.2e-7 of the committed references, made with torch 2.6.0 and torch_geometric 2.6.1; reruns are bit-identical.
 - The test inputs are byte-identical to the golden references of qm-graph-featurizer 0.1.0.
-- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0-6 are done: the command `qm-graph-embedder gat` reproduces both references (69 tests, golden tests included), checked on Python 3.14 (venv, pip torch 2.15.0+cpu, torch_geometric 2.8.1) and on Python 3.11.18 (conda, conda-forge torch 2.6.0 CPU build, torch-geometric 2.6.1, the environment that made the references). CI passes on three jobs (Python 3.11 and 3.14 with the latest CPU torch; Python 3.11 with torch 2.7.0 and torch_geometric 2.6.1, the lowest supported versions). The README explains the package with three flowcharts (its place in the workflow; from graph to embedding for a pi-S and a pi-pi sample) and the CHANGELOG holds the content of 0.1.0. Next is Step 7, the release.
+- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0-6 are done: the command `qm-graph-embedder gat` reproduces both references (69 tests, golden tests included), checked on Python 3.14 (venv, pip torch 2.15.0+cpu, torch_geometric 2.8.1) and on Python 3.11.18 (conda, conda-forge torch 2.6.0 CPU build, torch-geometric 2.6.1, the environment that made the references). CI passes on three jobs (Python 3.11 and 3.14 with the latest CPU torch; Python 3.11 with torch 2.7.0 and torch_geometric 2.6.1, the lowest supported versions). The README explains the package with three flowcharts (its place in the workflow; from graph to embedding for a pi-S and a pi-pi sample) and the CHANGELOG holds the content of 0.1.0. Step 7: version 0.1.0 set, release workflow in place (TestPyPI, then PyPI after approval in the `pypi` environment); next is the tag `v0.1.0`.
 
 ## Target for 0.1.0
 
