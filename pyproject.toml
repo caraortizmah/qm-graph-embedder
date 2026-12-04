@@ -52,6 +52,9 @@ Repository = "https://github.com/caraortizmah/qm-graph-embedder.git"
 Documentation = "https://github.com/caraortizmah/qm-graph-embedder/blob/main/docs"
 Issues = "https://github.com/caraortizmah/qm-graph-embedder/issues"
 
+[project.scripts]
+qm-graph-embedder = "qm_graph_embedder.cli:run"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
