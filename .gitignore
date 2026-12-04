@@ -1,0 +1,24 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===== Virtual environments =====
+.venv/
+venv*/
+
+# ===== Editors and systems =====
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# ===== Temporary files =====
+*.tmp
+*.log
