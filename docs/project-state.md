@@ -1,6 +1,6 @@
 # Project state: qm-graph-embedder
 
-_Last updated: 2026-12-04 - Step 2 (build file and licence) of release 0.1.0_
+_Last updated: 2026-12-04 - Step 4 (the package) of release 0.1.0_
 
 ## How to resume
 
@@ -11,7 +11,7 @@ This file is the public context for a new conversation on this repository. The p
 - The science exists as one script, frozen in `tests/reference/GAT_ETDAC_embeddings.py`: an untrained GATv2 network (4 heads x 8 channels, max pooling) turns each graph written by qm-graph-featurizer into one embedding vector of 32 values. The golden data sets are in `tests/data/pi_pi/` and `tests/data/pi_s/`: the input, the parameter file, a README and `reference/` with the script's output for 20 samples each.
 - The script's outputs are reproduced in a fresh environment (Python 3.11, torch 2.15.0, torch_geometric 2.8.1, CPU) within 1.2e-7 of the committed references, made with torch 2.6.0 and torch_geometric 2.6.1; reruns are bit-identical.
 - The test inputs are byte-identical to the golden references of qm-graph-featurizer 0.1.0.
-- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0 (documentation skeleton), 1 (test data layout, files moved unchanged) and 2 (build file and licence) are done: the package installs (`0.1.0.dev0`) and builds; next is Step 3, the golden tests.
+- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0-4 are done: the command `qm-graph-embedder gat` reproduces both references (69 tests, golden tests included), checked on Python 3.14 (venv, pip torch 2.15.0+cpu, torch_geometric 2.8.1) and on Python 3.11.18 (conda, conda-forge torch 2.6.0 CPU build, torch-geometric 2.6.1, the environment that made the references). Next is Step 5, the minimal CI.
 
 ## Target for 0.1.0
 
@@ -40,6 +40,9 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 | D8 | The command never overwrites an existing output (one line, exit code 1) and removes an incomplete output when a run fails. | ADR 0002 |
 | D9 | The hyperparameters of the network and of the run are one settings object whose defaults are the script's values; an optional JSON settings file (`--settings`) changes them, with unknown keys and wrong types rejected and no evaluation of code. | ADR 0002 |
 | D10 | The script's console diagnostics become log lines (summary at INFO, per batch at DEBUG), with the same quantities; the output file does not change. | here |
+| D20 | The edge list of the first graph in file order is used for every graph (the script used `sample_f000`; same results for the featurizer's files); a graph whose edge count differs from the first's, or that the first edge list does not fit, is rejected. | ADR 0002 (revision) |
+| D21 | Pooling `max` (default, the script's), `add` or `mean`, chosen before the run in the settings and recorded in `gat_settings`. | here |
+| D22 | When the input has no `group_name`, the params file's value is written with a warning. | ADR 0002 (revision) |
 
 ### Reproducibility
 
@@ -65,8 +68,8 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 - [x] 0. Documentation skeleton: this file, ADRs 0001-0003, `CHANGELOG.md`; private notes excluded.
 - [x] 1. Test data layout (D18), with `git mv`.
 - [x] 2. Build file and licence: `pyproject.toml`, `LICENSE`, `.gitignore`, `MANIFEST.in`, `src/qm_graph_embedder/__init__.py`.
-- [ ] 3. Golden tests first (red).
-- [ ] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics. The golden tests also pass in a conda environment with Python 3.11 (torch from conda); a run with `add` or `mean` pooling differs from the max reference (the setting reaches the computation).
+- [x] 3. Golden tests first (red).
+- [x] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics. The golden tests also pass in a conda environment with Python 3.11 (torch from conda); a run with `add` or `mean` pooling differs from the max reference (the setting reaches the computation).
 - [ ] 5. Minimal CI: pytest on Python 3.11 and 3.14, CPU build of torch.
 - [ ] 6. README (flowchart from the featurizer's graphs to the embeddings, minimal input), CHANGELOG with the pending questions.
 - [ ] 7. Release: TestPyPI, then PyPI, GitHub release.
@@ -76,7 +79,6 @@ Small additions found on the way become lettered steps (e.g. 4b, 6b), each propo
 
 ## Open questions
 
-- When the input file has no `group_name` attribute: take the params file's value with a warning, or write none (decided in Step 4).
 - The featurizer's `group_name` is typed by hand in its conditions file (an open question of qm-graph-featurizer); with D7 it is the one place to correct.
 - The CPU build of torch in CI (checked on the computer on 2026-12-04: Python 3.14, torch 2.15.0+cpu, torch_geometric 2.8.1).
 
@@ -95,6 +97,8 @@ The pending questions of ADR 0001 are kept unchanged in 0.1.0 and planned here (
 
 ### Science
 
+- The column roles of the model (ETDAC value in column 0, flags in columns 4 and 5) as settings, so the model applies to edge features other than ETDAC.
+
 - The purpose of the edge-feature transforms (boosts, interaction term, temperature step) as documented settings or constants (pending question 4).
 - Saved initial weights next to the reference, or the seed as the definition (pending question 5).
 - More settings: `share_weights`, `flow`, `concat`, `add_self_loops`, more layers, the transforms as options.
@@ -105,6 +109,8 @@ The pending questions of ADR 0001 are kept unchanged in 0.1.0 and planned here (
 - Input validation (sizes, index ranges, limits) and the project-folder policy, as the upstream packages plan.
 
 ### Engineering
+
+- On Python 3.14, importing torch_geometric also gives a `DeprecationWarning` about `typing._eval_type` ("disallowed in Python 3.15"), repeated at each model call; harmless here. Python 3.15 support depends on torch_geometric.
 
 - On Python 3.14, importing torch_geometric triggers a PyTorch `FutureWarning` (`torch.jit.script` not supported in Python 3.14+); harmless here (no TorchScript). Recheck when torch_geometric stops using `torch.jit.script`.
 
