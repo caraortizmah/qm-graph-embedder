@@ -102,6 +102,7 @@ def test_logging_summary_by_default_and_batches_with_verbose(tmp_path: Path, cap
     assert gat(features, params, tmp_path / "a.h5") == 0
     quiet = capsys.readouterr().err
     assert "INFO: input: 20 graphs" in quiet and "INFO: written:" in quiet
+    assert "INFO: model: one GATv2Conv layer of PyTorch Geometric" in quiet and "4 heads x 8 channels; max pooling" in quiet
     assert "batch 1/2" not in quiet
     assert gat(features, params, tmp_path / "b.h5", "-v") == 0
     assert "DEBUG: batch 1/2" in capsys.readouterr().err

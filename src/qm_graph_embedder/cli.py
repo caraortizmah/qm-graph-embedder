@@ -39,8 +39,12 @@ def _parser() -> argparse.ArgumentParser:
     modes = parser.add_subparsers(dest="mode", required=True, metavar="MODE")
     gat = modes.add_parser(
         "gat",
-        help="embeddings from an untrained GATv2 layer with max pooling (by default)",
-        description="Embeddings from an untrained GATv2 layer; the defaults reproduce the reference script.",
+        help="embeddings from one untrained GATv2Conv layer (PyTorch Geometric), max pooling by default",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description="Embeddings from exactly one untrained GATv2Conv layer of PyTorch Geometric\n"
+        "(GATv2: https://doi.org/10.48550/arXiv.2105.14491; layer:\n"
+        "https://pytorch-geometric.readthedocs.io/en/2.6.1/generated/torch_geometric.nn.conv.GATv2Conv.html).\n"
+        "The defaults reproduce the reference script.",
     )
     gat.add_argument("--features", required=True, metavar="F", help="graphs (.h5 from qm-graph-featurizer)")
     gat.add_argument("--params", required=True, metavar="F", help="parameter file (key: value per line)")
@@ -75,6 +79,14 @@ def run_gat(features: str, params_file: str, output: str, settings_file: str | N
         file_attrs["group_name"] = typed
         log.warning("%s has no group_name; the value %r of %s is written", features, typed, params_file)
 
+    log.info(
+        "model: one GATv2Conv layer of PyTorch Geometric (GATv2, https://doi.org/10.48550/arXiv.2105.14491), "
+        "untrained, seed %d; %d heads x %d channels; %s pooling",
+        settings.seed,
+        settings.heads,
+        settings.out_channels,
+        settings.pooling,
+    )
     embeddings = embed(graph_set, settings, params.get("edge_feat"))
     write_embeddings_h5(Path(output), file_attrs, graph_set.graphs, embeddings, settings, inputs.records)
     log.info("written: %s (%d embeddings of %d values)", output, embeddings.shape[0], embeddings.shape[1])
