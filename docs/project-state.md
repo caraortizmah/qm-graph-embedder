@@ -86,10 +86,12 @@ Small additions found on the way become lettered steps (e.g. 4b, 6b), each propo
 
 The pending questions of ADR 0001 are kept unchanged in 0.1.0 and planned here (decided 2026-12-04); they are not open questions of 0.1.0.
 
+- First priority: only the source nodes of the edge list (the core atoms) get a non-zero output (no self-loops, zero bias, ReLU), so an embedding pools the core atoms only; for pi-S (one source node per graph) add and max pooling coincide (pending question 6, decided 2026-12-04).
 - Eval mode: no dropout, no noise; the embedding of a graph no longer depends on the other graphs in the file or on the order of random draws (pending questions 1 and 2). New golden reference.
 - Each graph's own edge list (pending question 3).
 - One source for the parameters actually used: reconcile `gat_params_etdac.txt` with `gat_settings` (heads, pooling, edge-column names per interaction).
 - A hand-computed case (a small graph whose embedding is checked independently).
+- After the priority tasks above: optional shuffling of the batches (settings `shuffle`, default false, and `shuffle_seed`; a generator of its own passed to the DataLoader, so the model's weights do not change). Needed when the graphs come all at once or in batches from upstream (qm-etdac-calculator, then qm-graph-featurizer). Only after eval mode: while dropout is active, shuffling changes the embeddings (pending question 2); in eval mode it changes only the order, and the output keeps the input's order.
 
 ### Science
 
