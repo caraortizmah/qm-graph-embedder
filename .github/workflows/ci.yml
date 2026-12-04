@@ -1,0 +1,55 @@
+name: CI
+
+# Runs the tests on every push and pull request, on the oldest and newest supported Python,
+# with the CPU build of torch (ADR 0003: tests run on CPU). A third job pins the lowest
+# supported versions (torch 2.6, torch_geometric 2.6.1), those that made the golden references.
+# Temporary install policy: plain pip install of the package and its dev extras, until the
+# hashed lock file exists (docs/project-state.md, Future, Engineering).
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.11"
+            torch: "torch"
+            pyg: "torch_geometric"
+          - python-version: "3.14"
+            torch: "torch"
+            pyg: "torch_geometric"
+          - python-version: "3.11"
+            torch: "torch==2.6.0"
+            pyg: "torch_geometric==2.6.1"
+    name: tests (Python ${{ matrix.python-version }}, ${{ matrix.torch }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install torch (CPU build) and torch_geometric
+        run: |
+          python -m pip install "${{ matrix.torch }}" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "${{ matrix.pyg }}"
+      - name: Install the package and its dev tools
+        run: python -m pip install -e ".[dev]"
+      - name: Versions
+        run: python -c "import sys, torch, torch_geometric; print(sys.version.split()[0], torch.__version__, torch_geometric.__version__)"
+      - name: Tests, including the golden tests
+        run: pytest
+      - name: Build and check the package
+        if: matrix.python-version == '3.11' && matrix.torch == 'torch'
+        run: |
+          python -m build
+          twine check --strict dist/*
