@@ -45,3 +45,5 @@ The CI job on the lowest versions (pip torch 2.6.0 CPU build, torch_geometric 2.
 | pip 2.7.0, 2.8.0, 2.9.0, 2.15.0 | reference mask | pass (2.7.0 and 2.15.0 run in full) |
 
 Decision 29(a): the supported range starts at torch 2.7 (item 4 above is revised); the CI floor job pins torch 2.7.0 with torch_geometric 2.6.1. The conda-forge 2.6.0 build also reproduces the references but is outside the declared range. In eval mode (0.2.0) dropout draws nothing, this dependence on the build ends and the floor is revisited.
+
+Checked 2026-12-04: the conda-forge 2.6.0 build that made the references has no MKL (`torch.backends.mkl.is_available()` is False), so its dropout uses PyTorch's own generator, as pip's 2.7 and later do. With the floor at 2.7, the three CI jobs pass (Python 3.11 and 3.14 on the latest torch, Python 3.11 on torch 2.7.0 with torch_geometric 2.6.1).

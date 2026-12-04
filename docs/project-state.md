@@ -1,6 +1,6 @@
 # Project state: qm-graph-embedder
 
-_Last updated: 2026-12-04 - Step 4 (the package) of release 0.1.0_
+_Last updated: 2026-12-04 - Step 5 (minimal CI) of release 0.1.0_
 
 ## How to resume
 
@@ -11,7 +11,7 @@ This file is the public context for a new conversation on this repository. The p
 - The science exists as one script, frozen in `tests/reference/GAT_ETDAC_embeddings.py`: an untrained GATv2 network (4 heads x 8 channels, max pooling) turns each graph written by qm-graph-featurizer into one embedding vector of 32 values. The golden data sets are in `tests/data/pi_pi/` and `tests/data/pi_s/`: the input, the parameter file, a README and `reference/` with the script's output for 20 samples each.
 - The script's outputs are reproduced in a fresh environment (Python 3.11, torch 2.15.0, torch_geometric 2.8.1, CPU) within 1.2e-7 of the committed references, made with torch 2.6.0 and torch_geometric 2.6.1; reruns are bit-identical.
 - The test inputs are byte-identical to the golden references of qm-graph-featurizer 0.1.0.
-- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0-4 are done: the command `qm-graph-embedder gat` reproduces both references (69 tests, golden tests included), checked on Python 3.14 (venv, pip torch 2.15.0+cpu, torch_geometric 2.8.1) and on Python 3.11.18 (conda, conda-forge torch 2.6.0 CPU build, torch-geometric 2.6.1, the environment that made the references). Next is Step 5, the minimal CI.
+- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0-5 are done: the command `qm-graph-embedder gat` reproduces both references (69 tests, golden tests included), checked on Python 3.14 (venv, pip torch 2.15.0+cpu, torch_geometric 2.8.1) and on Python 3.11.18 (conda, conda-forge torch 2.6.0 CPU build, torch-geometric 2.6.1, the environment that made the references). CI passes on three jobs (Python 3.11 and 3.14 with the latest CPU torch; Python 3.11 with torch 2.7.0 and torch_geometric 2.6.1, the lowest supported versions). Next is Step 6, README and CHANGELOG.
 
 ## Target for 0.1.0
 
@@ -70,7 +70,7 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 - [x] 2. Build file and licence: `pyproject.toml`, `LICENSE`, `.gitignore`, `MANIFEST.in`, `src/qm_graph_embedder/__init__.py`.
 - [x] 3. Golden tests first (red).
 - [x] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics. The golden tests also pass in a conda environment with Python 3.11 (torch from conda); a run with `add` or `mean` pooling differs from the max reference (the setting reaches the computation).
-- [ ] 5. Minimal CI: pytest on Python 3.11 and 3.14, CPU build of torch.
+- [x] 5. Minimal CI: pytest on Python 3.11 and 3.14, CPU build of torch.
 - [ ] 6. README (flowchart from the featurizer's graphs to the embeddings, minimal input), CHANGELOG with the pending questions.
 - [ ] 7. Release: TestPyPI, then PyPI, GitHub release.
 - [ ] 8. After the release: archive this plan in `docs/archive/project-state-0.1.md`.
@@ -80,7 +80,6 @@ Small additions found on the way become lettered steps (e.g. 4b, 6b), each propo
 ## Open questions
 
 - The featurizer's `group_name` is typed by hand in its conditions file (an open question of qm-graph-featurizer); with D7 it is the one place to correct.
-- The CPU build of torch in CI (checked on the computer on 2026-12-04: Python 3.14, torch 2.15.0+cpu, torch_geometric 2.8.1).
 
 ## Future
 
