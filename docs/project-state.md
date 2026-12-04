@@ -93,6 +93,7 @@ The pending questions of ADR 0001 are kept unchanged in 0.1.0 and planned here (
 - Each graph's own edge list (pending question 3).
 - One source for the parameters actually used: reconcile `gat_params_etdac.txt` with `gat_settings` (heads, pooling, edge-column names per interaction).
 - A hand-computed case (a small graph whose embedding is checked independently).
+- Temporary install policy of the CI (plain `pip install` of the package and its dev extras): replaced by a hashed lock file (pip-tools), installed with `--require-hashes`, in 0.2.0.
 - After the priority tasks above: optional shuffling of the batches (settings `shuffle`, default false, and `shuffle_seed`; a generator of its own passed to the DataLoader, so the model's weights do not change). Needed when the graphs come all at once or in batches from upstream (qm-etdac-calculator, then qm-graph-featurizer). Only after eval mode: while dropout is active, shuffling changes the embeddings (pending question 2); in eval mode it changes only the order, and the output keeps the input's order.
 
 ### Science
@@ -114,7 +115,7 @@ The pending questions of ADR 0001 are kept unchanged in 0.1.0 and planned here (
 
 - On Python 3.14, importing torch_geometric triggers a PyTorch `FutureWarning` (`torch.jit.script` not supported in Python 3.14+); harmless here (no TorchScript). Recheck when torch_geometric stops using `torch.jit.script`.
 
-- Hashed lock file (pip-tools); ruff with security rules, mypy, pre-commit hooks, CI gating on them.
+- Ruff with security rules, mypy, pre-commit hooks, CI gating on them.
 - Inputs from other producers: `name` and `hash` optional, column names from the input file.
 - A built-in self-check and a `check` mode.
 - A developer guide (`docs/development.md`): venv and conda setups, CPU and CUDA builds of torch.
