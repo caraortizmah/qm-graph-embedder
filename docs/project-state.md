@@ -1,6 +1,6 @@
 # Project state: qm-graph-embedder
 
-_Last updated: 2026-12-03 - Step 1 (test data layout) of release 0.1.0_
+_Last updated: 2026-12-04 - Step 2 (build file and licence) of release 0.1.0_
 
 ## How to resume
 
@@ -11,7 +11,7 @@ This file is the public context for a new conversation on this repository. The p
 - The science exists as one script, frozen in `tests/reference/GAT_ETDAC_embeddings.py`: an untrained GATv2 network (4 heads x 8 channels, max pooling) turns each graph written by qm-graph-featurizer into one embedding vector of 32 values. The golden data sets are in `tests/data/pi_pi/` and `tests/data/pi_s/`: the input, the parameter file, a README and `reference/` with the script's output for 20 samples each.
 - The script's outputs are reproduced in a fresh environment (Python 3.11, torch 2.15.0, torch_geometric 2.8.1, CPU) within 1.2e-7 of the committed references, made with torch 2.6.0 and torch_geometric 2.6.1; reruns are bit-identical.
 - The test inputs are byte-identical to the golden references of qm-graph-featurizer 0.1.0.
-- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0 (documentation skeleton) and 1 (test data layout, files moved unchanged) are done; next is Step 2, the build file and licence.
+- Release in progress: 0.1.0, the first, minimal release (claims the name on PyPI). Steps 0 (documentation skeleton), 1 (test data layout, files moved unchanged) and 2 (build file and licence) are done: the package installs (`0.1.0.dev0`) and builds; next is Step 3, the golden tests.
 
 ## Target for 0.1.0
 
@@ -64,9 +64,9 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 
 - [x] 0. Documentation skeleton: this file, ADRs 0001-0003, `CHANGELOG.md`; private notes excluded.
 - [x] 1. Test data layout (D18), with `git mv`.
-- [ ] 2. Build file and licence: `pyproject.toml`, `LICENSE`, `.gitignore`, `MANIFEST.in`, `src/qm_graph_embedder/__init__.py`.
+- [x] 2. Build file and licence: `pyproject.toml`, `LICENSE`, `.gitignore`, `MANIFEST.in`, `src/qm_graph_embedder/__init__.py`.
 - [ ] 3. Golden tests first (red).
-- [ ] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics.
+- [ ] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics. The golden tests also pass in a conda environment with Python 3.11 (torch from conda).
 - [ ] 5. Minimal CI: pytest on Python 3.11 and 3.14, CPU build of torch.
 - [ ] 6. README (flowchart from the featurizer's graphs to the embeddings, minimal input), CHANGELOG with the pending questions.
 - [ ] 7. Release: TestPyPI, then PyPI, GitHub release.
@@ -79,7 +79,7 @@ Small additions found on the way become lettered steps (e.g. 4b, 6b), each propo
 - The pending questions of ADR 0001 (to be explained after the first release).
 - When the input file has no `group_name` attribute: take the params file's value with a warning, or write none (decided in Step 4).
 - The featurizer's `group_name` is typed by hand in its conditions file (an open question of qm-graph-featurizer); with D7 it is the one place to correct.
-- The CPU build of torch on Python 3.11 and 3.14, checked on the computer and in CI.
+- The CPU build of torch in CI (checked on the computer on 2026-12-04: Python 3.14, torch 2.15.0+cpu, torch_geometric 2.8.1).
 
 ## Future
 
@@ -102,6 +102,8 @@ Small additions found on the way become lettered steps (e.g. 4b, 6b), each propo
 - Input validation (sizes, index ranges, limits) and the project-folder policy, as the upstream packages plan.
 
 ### Engineering
+
+- On Python 3.14, importing torch_geometric triggers a PyTorch `FutureWarning` (`torch.jit.script` not supported in Python 3.14+); harmless here (no TorchScript). Recheck when torch_geometric stops using `torch.jit.script`.
 
 - Hashed lock file (pip-tools); ruff with security rules, mypy, pre-commit hooks, CI gating on them.
 - Inputs from other producers: `name` and `hash` optional, column names from the input file.
