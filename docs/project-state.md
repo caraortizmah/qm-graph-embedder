@@ -66,7 +66,7 @@ Decisions keep their IDs; they are grouped by topic, the science first.
 - [x] 1. Test data layout (D18), with `git mv`.
 - [x] 2. Build file and licence: `pyproject.toml`, `LICENSE`, `.gitignore`, `MANIFEST.in`, `src/qm_graph_embedder/__init__.py`.
 - [ ] 3. Golden tests first (red).
-- [ ] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics. The golden tests also pass in a conda environment with Python 3.11 (torch from conda).
+- [ ] 4. The package (green): inputs and contract check, settings, model, run, outputs with provenance, command and diagnostics. The golden tests also pass in a conda environment with Python 3.11 (torch from conda); a run with `add` or `mean` pooling differs from the max reference (the setting reaches the computation).
 - [ ] 5. Minimal CI: pytest on Python 3.11 and 3.14, CPU build of torch.
 - [ ] 6. README (flowchart from the featurizer's graphs to the embeddings, minimal input), CHANGELOG with the pending questions.
 - [ ] 7. Release: TestPyPI, then PyPI, GitHub release.
@@ -76,7 +76,6 @@ Small additions found on the way become lettered steps (e.g. 4b, 6b), each propo
 
 ## Open questions
 
-- The pending questions of ADR 0001 (to be explained after the first release).
 - When the input file has no `group_name` attribute: take the params file's value with a warning, or write none (decided in Step 4).
 - The featurizer's `group_name` is typed by hand in its conditions file (an open question of qm-graph-featurizer); with D7 it is the one place to correct.
 - The CPU build of torch in CI (checked on the computer on 2026-12-04: Python 3.14, torch 2.15.0+cpu, torch_geometric 2.8.1).
@@ -84,6 +83,8 @@ Small additions found on the way become lettered steps (e.g. 4b, 6b), each propo
 ## Future
 
 ### First for the next release (0.2.0, changes the embeddings)
+
+The pending questions of ADR 0001 are kept unchanged in 0.1.0 and planned here (decided 2026-12-04); they are not open questions of 0.1.0.
 
 - Eval mode: no dropout, no noise; the embedding of a graph no longer depends on the other graphs in the file or on the order of random draws (pending questions 1 and 2). New golden reference.
 - Each graph's own edge list (pending question 3).
