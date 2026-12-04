@@ -93,3 +93,27 @@ def test_gat_records_provenance_and_settings(golden_run: GoldenRun) -> None:
         assert record["sha256"] == hashlib.sha256(content).hexdigest(), record["path"]
 
     assert json.loads(attrs["gat_settings"]) == DEFAULT_SETTINGS
+
+
+@pytest.mark.golden
+@pytest.mark.parametrize("pooling", ["add", "mean"])
+def test_gat_with_another_pooling_does_not_give_the_max_reference(
+    pooling: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Decision 22, through the command: the settings file reaches the computation and is recorded."""
+    golden = GOLDEN_SETS["pi"]  # pi-S has one source node per graph: add and max coincide there (pending question 6)
+    settings = tmp_path / "settings.json"
+    settings.write_text(json.dumps({"pooling": pooling}), encoding="utf-8")
+    output = tmp_path / "embeddings.h5"
+    monkeypatch.chdir(golden.folder)
+    from qm_graph_embedder.cli import main
+
+    args = ["gat", "--features", golden.features, "--params", golden.params, "--output", str(output)]
+    assert main([*args, "--settings", str(settings)]) == 0
+
+    actual = read_embeddings_h5(output)
+    expected = read_embeddings_h5(golden.reference)
+    with pytest.raises(AssertionError, match="mol_embeddings"):
+        assert_embeddings_close(actual, expected, skip_attrs=("group_name",))
+    assert json.loads(actual.attrs["gat_settings"])["pooling"] == pooling
+    assert [r["path"] for r in json.loads(actual.attrs["input_files"])] == [golden.features, golden.params, str(settings)]
