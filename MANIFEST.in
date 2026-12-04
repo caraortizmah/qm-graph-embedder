@@ -1,0 +1,3 @@
+# Source archive (sdist): the package, README, LICENSE and pyproject.toml only.
+# Tests and their data run from the git repository and in CI.
+prune tests
